@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14532d">
+<title>Natal Família Silva | Prestação de Contas</title>
+<style>
+:root{--green:#14532d;--green2:#166534;--mint:#ecfdf3;--red:#b42318;--gold:#c99a2e;--ink:#17251c;--muted:#68756d;--line:#e5ebe6;--bg:#f4f7f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#0f3d25,#17643a);color:#fff;padding:26px 18px 30px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1050px;margin:auto}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#d8eadc;font-weight:800}
+h1{font-size:25px;margin:8px 0 5px;line-height:1.15}.sub{font-size:13px;color:#d7e9dc;margin:0}
+main{max-width:1050px;margin:-13px auto 40px;padding:0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 4px 14px #183b2410}
+.metric .label{font-size:11px;color:var(--muted);font-weight:700}.metric strong{display:block;font-size:23px;margin-top:7px;color:var(--green);letter-spacing:-.5px}.metric small{font-size:11px;color:var(--muted)}
+#received{color:#168044}#expected{color:#b8860b}#pendingValue{color:#c62828}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px;box-shadow:0 4px 14px #183b2408}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+h2{font-size:16px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+input,select,button{font:inherit}input,select{width:100%;border:1px solid #dce5de;background:#fbfdfb;border-radius:10px;padding:12px;color:var(--ink);font-size:13px;outline:none}
+input:focus,select:focus{border-color:#39945d;box-shadow:0 0 0 3px #16a34a18}
+.search{grid-column:1/-1}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:12px 0 1px;scrollbar-width:none}
+.filters button,.action{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:750;color:#526157;white-space:nowrap;cursor:pointer}
+.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:570px}th{text-align:left;font-size:10px;color:#718077;text-transform:uppercase;letter-spacing:.6px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid #edf1ed;font-size:12px}tbody tr:last-child td{border-bottom:0}.person{font-weight:750;font-size:13px}.money{font-weight:800;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:750;white-space:nowrap}
+.tag.both{background:#e8f5ec;color:#176338}.tag.week{background:#fff4d9;color:#946200}.tag.night{background:#e8f1ff;color:#2056a5}
+.tag.paid{background:#e8f7ed;color:#176338}.tag.pending{background:#fff0ee;color:#b42318}
+.statusbtn{border:0;background:none;padding:0;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:28px;font-size:13px}
+.summarygrid{display:grid;grid-template-columns:1fr;gap:9px}
+.sumrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:#f8faf8;border-radius:10px;font-size:12px}
+.sumrow strong{font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.footer{text-align:center;color:#839087;font-size:10px;padding:20px 8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.action{border-radius:9px;padding:9px 11px}.action.primary{background:var(--green);border-color:var(--green);color:#fff}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+@media(min-width:650px){header{padding:34px 26px 42px}h1{font-size:30px}main{padding:0 22px}.cards{grid-template-columns:repeat(4,1fr)}.metric strong{font-size:26px}.panel{padding:20px}.controls{grid-template-columns:2fr 1fr 1fr}.search{grid-column:auto}.summarygrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">🎄 Relatório de contribuições</div><h1>Natal da Família Silva</h1><p class="sub">Acompanhamento de participantes e prestação de contas</p></div></header>
+<main>
+<section class="cards" aria-label="Resumo financeiro">
+ <div class="metric"><span class="label">Total arrecadado</span><strong id="received">R$ 0,00</strong><small id="paidCount">0 pagamentos confirmados</small></div>
+ <div class="metric"><span class="label">Total previsto</span><strong id="expected">R$ 0,00</strong><small>Considerando todos os participantes</small></div>
+ <div class="metric"><span class="label">Pagamentos pendentes</span><strong id="pendingValue">R$ 0,00</strong><small id="pendingCount">0 contribuições em aberto</small></div>
+ <div class="metric"><span class="label">Participantes</span><strong id="people">0</strong><small id="paidPercent">0% com pagamento confirmado</small></div>
+</section>
+<section class="panel">
+ <div class="panelhead"><h2>Consultar participantes</h2><span class="hint" id="resultCount"></span></div>
+ <div class="controls">
+  <input class="search" id="search" type="search" placeholder="⌕  Pesquisar pelo nome..." aria-label="Pesquisar nome">
+  <select id="category"><option value="all">Todas as modalidades</option><option value="night">Somente Natal</option><option value="both">Natal + Semana</option><option value="week">Somente Semana</option></select>
+  <select id="status"><option value="all">Todos os pagamentos</option><option value="paid">Pagos</option><option value="pending">Pendentes</option></select>
+ </div>
+ <div class="filters" id="quickFilters">
+  <button class="active" data-filter="all">Todos</button><button data-filter="paid">✓ Pagos</button><button data-filter="pending">! Pendentes</button>
+ </div>
+ <div class="tablewrap">
+ <table><thead><tr><th>Participante</th><th>Participação</th><th>Valor</th><th>Pagamento</th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="empty" id="empty" hidden>Nenhum participante encontrado.</div>
+ </div>
+ <p class="note">Relatório somente para consulta: participantes, modalidades, valores e status de pagamento não podem ser alterados nesta página.</p>
+</section>
+<section class="panel">
+ <div class="panelhead"><h2>Resumo por modalidade</h2><span class="hint">Valores em reais</span></div>
+ <div class="summarygrid" id="categorySummary"></div>
+ <div class="legend">
+  <span class="tag night">Somente Natal · R$ 21,00</span>
+  <span class="tag both">Natal + Semana · R$ 35,00</span>
+  <span class="tag week">Somente Semana · R$ 15,00</span>
+ </div>
+</section>
+<section class="panel">
+ <div class="panelhead"><h2>Ferramentas do relatório</h2></div>
+ <div class="tools"><button class="action primary" id="csv">⇩ Exportar planilha (CSV)</button><button class="action" id="print">Imprimir / salvar PDF</button></div>
+ <p class="note">A relação e os valores são fixos. “PG” na lista original foi registrado como pago; nomes sem “PG” foram registrados como pendentes.</p>
+</section>
+<div class="footer">Natal da Família Silva · Relatório de acompanhamento</div>
+</main>
+<script>
+const original = [
+["Adriana",21,true],["Alexandre",21,true],["Alessandra",35,true],["Amanda",35,true],
+["Ana Júlia",35,true],["Brenda",21,true],["Douglas",35,true],["Helin",35,true],
+["Igor",35,true],["Jardel",35,true],["Jefferson",15,true],["Jordana",35,true],
+["Juruna",35,true],["Kaique",35,true],["Karol",35,true],["Kate",35,true],
+["Leandro",35,true],["Lorrane",35,true],["Lucas",35,true],["Lucas",35,true],
+["Maerço",35,true],["Marcelo",35,false],["Mancha",35,false],["Marcilene",35,true],
+["Marilene",35,true],["Markim",35,true],["Mateus",21,true],["Maurício",35,true],
+["Meire",35,true],["Nathy",35,true],["Nininha",35,true],["Ruan",35,true],
+["Ryan",35,true],["Thalita",35,true],["Thifany",15,true],["Vanessa",15,true],
+["Wilton",35,true]
+];
+let people=original.map((x,i)=>({id:i,name:x[0],amount:x[1],paid:x[2]})).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"})||a.id-b.id);
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const kind=p=>p.amount===15?"week":p.amount===21?"night":"both";
+const kindName=k=>k==="week"?"Somente Semana":k==="night"?"Somente Natal":"Natal + Semana";
+function render(){
+ const total=people.reduce((s,p)=>s+p.amount,0),received=people.filter(p=>p.paid).reduce((s,p)=>s+p.amount,0),pending=total-received,paid=people.filter(p=>p.paid).length;
+ document.getElementById("received").textContent=money(received);document.getElementById("expected").textContent=money(total);
+ document.getElementById("pendingValue").textContent=money(pending);document.getElementById("paidCount").textContent=paid+" pagamentos confirmados";
+ document.getElementById("pendingCount").textContent=(people.length-paid)+" contribuições em aberto";
+ document.getElementById("people").textContent=people.length;document.getElementById("paidPercent").textContent=Math.round(paid/people.length*100)+"% com pagamento confirmado";
+ const q=document.getElementById("search").value.trim().toLocaleLowerCase("pt-BR"),cat=document.getElementById("category").value,st=document.getElementById("status").value;
+ const filtered=people.filter(p=>(p.name.toLocaleLowerCase("pt-BR").includes(q))&&(cat==="all"||kind(p)===cat)&&(st==="all"||(p.paid?"paid":"pending")===st)).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"})||a.id-b.id);
+ document.getElementById("resultCount").textContent=filtered.length+" de "+people.length;
+ document.getElementById("rows").innerHTML=filtered.map(p=>`<tr><td><span class="person">${escapeHtml(p.name)}</span></td><td><span class="tag ${kind(p)}">${kindName(kind(p))}</span></td><td class="money">${money(p.amount)}</td><td><span class="tag ${p.paid?"paid":"pending"}">${p.paid?"✓ Pago":"Pendente"}</span></td></tr>`).join("");
+ document.getElementById("empty").hidden=filtered.length!==0;
+ document.getElementById("categorySummary").innerHTML=[["night","Somente Natal"],["both","Natal + Semana"],["week","Somente Semana"]].map(([k,n])=>{let arr=people.filter(p=>kind(p)===k),v=arr.reduce((s,p)=>s+p.amount,0),r=arr.filter(p=>p.paid).reduce((s,p)=>s+p.amount,0);return `<div class="sumrow"><span><b>${n}</b><br><small>${arr.length} participantes · ${money(r)} pagos</small></span><strong>${money(v)}</strong></div>`}).join("");
+ document.querySelectorAll("#quickFilters button").forEach(b=>b.classList.toggle("active",b.dataset.filter===st));
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+["search","category","status"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
+document.getElementById("quickFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;document.getElementById("status").value=b.dataset.filter;render();});
+document.getElementById("csv").addEventListener("click",()=>{const lines=[["Nome","Valor (R$)","Modalidade","Pagamento"],...people.slice().sort((a,b)=>a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"})||a.id-b.id).map(p=>[p.name,p.amount.toFixed(2).replace(".",","),kindName(kind(p)),p.paid?"Pago":"Pendente"])];const csv="\uFEFF"+lines.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download="prestacao-contas-natal-familia-silva.csv";a.click();URL.revokeObjectURL(a.href);});
+document.getElementById("print").addEventListener("click",()=>window.print());
+render();
+</script>
+</body></html>
